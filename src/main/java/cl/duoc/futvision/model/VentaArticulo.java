@@ -15,7 +15,7 @@ public abstract class VentaArticulo implements Boletable {
 
     public VentaArticulo() {
         this.fechaVenta = LocalDate.now();
-        this.estado = "ACTIVA";
+        this.estado = "REGISTRADA";
     }
 
     public VentaArticulo(int idVenta, String codigoArticulo, String nombreArticulo, String marca,
@@ -133,10 +133,15 @@ public abstract class VentaArticulo implements Boletable {
     }
 
     public void setEstado(String estado) {
-        if (estado == null || (!estado.equalsIgnoreCase("ACTIVA") && !estado.equalsIgnoreCase("ANULADA"))) {
-            this.estado = "ACTIVA";
+        if (estado == null) {
+            this.estado = "REGISTRADA";
+            return;
+        }
+        String est = estado.trim().toUpperCase();
+        if (est.equals("REGISTRADA") || est.equals("PAGADA") || est.equals("ENTREGADA")) {
+            this.estado = est;
         } else {
-            this.estado = estado.toUpperCase();
+            this.estado = "REGISTRADA";
         }
     }
 
