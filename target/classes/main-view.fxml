@@ -1,138 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #f4f6f9; -fx-font-family: 'Segoe UI', sans-serif;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.futvision.controller.MainController">
-    <padding>
-        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.futvision.controller.MainController">
+
     <top>
-        <VBox spacing="4.0" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="12.0" />
-            </padding>
-            <children>
-                <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1b365d;" text="FUTVISION - Gestión de Ventas de Artículos Deportivos" />
-                <Label style="-fx-font-size: 12px; -fx-text-fill: #5a6a7e;" text="Control de inventario vendido, boletas con IVA y límite de 3 ventas activas por cliente" />
-                <Separator />
-            </children>
-        </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-bar">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="FUTVISION — Gestión de Ventas Deportivas" styleClass="app-title"/>
+                <Label text="Persistencia Oracle Cloud | Patrón DAO/Repository | Variante R2 + I4" styleClass="app-subtitle"/>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" styleClass="kpi-card">
+                <Label text="VENTAS REGISTRADAS" styleClass="kpi-label"/>
+                <Label fx:id="lblCantidadVentas" text="0" styleClass="kpi-value"/>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" styleClass="kpi-card">
+                <Label text="SUMA TOTAL CALCULADA (C/IVA)" styleClass="kpi-label"/>
+                <Label fx:id="lblTotalRecaudado" text="\$0" styleClass="kpi-value"/>
+            </VBox>
+        </HBox>
     </top>
-    <left>
-        <VBox prefWidth="350.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #dce1e7; -fx-border-radius: 8;" BorderPane.alignment="CENTER">
-            <BorderPane.margin>
-                <Insets right="12.0" />
-            </BorderPane.margin>
-            <padding>
-                <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
-            </padding>
-            <children>
-                <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1b365d;" text="Registro / Edición de Venta" />
-                <GridPane hgap="8.0" vgap="8.0">
-                    <columnConstraints>
-                        <ColumnConstraints minWidth="95.0" prefWidth="105.0" />
-                        <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" prefWidth="205.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                        <RowConstraints vgrow="SOMETIMES" />
-                    </rowConstraints>
-                    <children>
-                        <Label text="Cliente:" />
-                        <HBox spacing="6.0" GridPane.columnIndex="1">
-                            <children>
-                                <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308" promptText="Seleccione cliente" HBox.hgrow="ALWAYS" />
-                                <Button mnemonicParsing="false" onAction="#abrirDialogoNuevoCliente" style="-fx-background-color: #1b365d; -fx-text-fill: white; -fx-font-weight: bold;" text="+" />
-                            </children>
-                        </HBox>
-                        <Label text="Tipo Artículo:" GridPane.rowIndex="1" />
-                        <ComboBox fx:id="cbTipoArticulo" maxWidth="1.7976931348623157E308" onAction="#alCambiarTipoArticulo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Label text="Código:" GridPane.rowIndex="2" />
-                        <TextField fx:id="txtCodigo" promptText="Ej: ZAP-001 o BAL-010" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Label text="Artículo:" GridPane.rowIndex="3" />
-                        <TextField fx:id="txtNombre" promptText="Ej: Mercurial Vapor 15" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <Label text="Marca:" GridPane.rowIndex="4" />
-                        <TextField fx:id="txtMarca" promptText="Ej: Nike, Adidas, Puma" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <Label text="Precio Neto:" GridPane.rowIndex="5" />
-                        <TextField fx:id="txtPrecio" promptText="Precio unitario CLP" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <Label text="Cantidad:" GridPane.rowIndex="6" />
-                        <TextField fx:id="txtCantidad" text="1" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <Label fx:id="lblExtra1" text="Talla (34 - 47):" GridPane.rowIndex="7" />
-                        <TextField fx:id="txtExtra1" promptText="Ej: 41.5" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <Label fx:id="lblExtra2" text="Tipo de Suela:" GridPane.rowIndex="8" />
-                        <ComboBox fx:id="cbSuela" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <TextField fx:id="txtMaterial" managed="false" promptText="Ej: Termosellado, Cuero sintético" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="8" />
-                        <Label text="Estado:" GridPane.rowIndex="9" />
-                        <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                    </children>
-                </GridPane>
-                <Separator />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#guardarVenta" style="-fx-background-color: #198754; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Registrar Venta" />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#actualizarVentaSeleccionada" style="-fx-background-color: #0d6efd; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8;" text="Guardar Cambios" />
-                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#limpiarFormulario" text="Limpiar Formulario" />
-            </children>
-        </VBox>
-    </left>
+
     <center>
-        <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #dce1e7; -fx-border-radius: 8;" BorderPane.alignment="CENTER">
+        <VBox spacing="12">
             <padding>
-                <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                <Insets top="16" right="20" bottom="16" left="20"/>
             </padding>
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <children>
-                        <TextField fx:id="txtBuscar" onKeyReleased="#filtrarVentas" promptText="Buscar por código, artículo, RUT o cliente..." HBox.hgrow="ALWAYS" />
-                        <Label text="Tipo:" />
-                        <ComboBox fx:id="cbFiltroTipo" onAction="#filtrarVentas" />
-                        <Label text="Estado:" />
-                        <ComboBox fx:id="cbFiltroEstado" onAction="#filtrarVentas" />
-                    </children>
-                </HBox>
-                <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colId" prefWidth="45.0" text="ID" />
-                        <TableColumn fx:id="colFecha" prefWidth="90.0" text="Fecha" />
-                        <TableColumn fx:id="colCliente" prefWidth="175.0" text="Cliente" />
-                        <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo" />
-                        <TableColumn fx:id="colArticulo" prefWidth="210.0" text="Artículo" />
-                        <TableColumn fx:id="colDetalle" prefWidth="155.0" text="Especificación" />
-                        <TableColumn fx:id="colCant" prefWidth="50.0" text="Cant." />
-                        <TableColumn fx:id="colTotal" prefWidth="95.0" text="Total c/IVA" />
-                        <TableColumn fx:id="colEstado" prefWidth="80.0" text="Estado" />
-                    </columns>
-                </TableView>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Button mnemonicParsing="false" onAction="#anularVentaSeleccionada" style="-fx-background-color: #fd7e14; -fx-text-fill: white; -fx-font-weight: bold;" text="Anular Venta" />
-                        <Button mnemonicParsing="false" onAction="#eliminarVentaSeleccionada" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar Registro" />
-                        <Label fx:id="lblTotalRecaudado" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #198754;" text="Total Ventas Activas: $0" />
-                    </children>
-                </HBox>
-                <Label text="Detalle de Boleta:" />
-                <TextArea fx:id="txtBoleta" editable="false" prefRowCount="2" promptText="Seleccione una venta de la tabla para visualizar el detalle de su boleta..." style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 12px;" />
-            </children>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel-card">
+                <Label text="Buscar:" styleClass="section-title"/>
+                <TextField fx:id="txtBuscar" promptText="Código, artículo, RUT o cliente..." prefWidth="280" onKeyReleased="#filtrarVentas"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="130" onAction="#filtrarVentas"/>
+                <Label text="Estado:"/>
+                <ComboBox fx:id="cbFiltroEstado" prefWidth="140" onAction="#filtrarVentas"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Venta" styleClass="btn-primary" onAction="#abrirFormularioNuevaVenta"/>
+                <Button text="Editar" onAction="#abrirFormularioEditarVenta"/>
+                <Button text="Avanzar Estado" styleClass="btn-warning" onAction="#avanzarEstadoVenta"/>
+                <Button text="Eliminar" styleClass="btn-danger" onAction="#eliminarVentaSeleccionada"/>
+            </HBox>
+
+            <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="100"/>
+                    <TableColumn fx:id="colCliente" text="Cliente (RUT)" prefWidth="210"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="105"/>
+                    <TableColumn fx:id="colArticulo" text="Código - Artículo" prefWidth="240"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Técnico" prefWidth="190"/>
+                    <TableColumn fx:id="colCant" text="Cant." prefWidth="60"/>
+                    <TableColumn fx:id="colTotal" text="Total c/IVA" prefWidth="115"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="6" styleClass="panel-card">
+                <Label text="Vista Previa de Boleta Polimórfica (Interfaz Boletable)" styleClass="section-title"/>
+                <TextArea fx:id="txtBoleta" prefHeight="58" editable="false" wrapText="true"/>
+            </VBox>
         </VBox>
     </center>
 </BorderPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" prefWidth="520" styleClass="panel-card"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.futvision.controller.FormularioVentaController">
+    <padding>
+        <Insets top="20" right="22" bottom="20" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Nueva Venta" styleClass="app-title"/>
+    <Label text="Complete los datos obligatorios. Al cambiar el tipo solo se habilitan sus atributos propios." styleClass="app-subtitle"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="140" prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="310"/>
+        </columnConstraints>
+
+        <Label text="Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <HBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <ComboBox fx:id="cbCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="+ Nuevo" onAction="#abrirDialogoNuevoCliente"/>
+        </HBox>
+
+        <Label text="Tipo de Artículo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipoArticulo" maxWidth="Infinity" onAction="#alCambiarTipoArticulo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Código Único:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: ZAP-005 o BAL-005" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre Artículo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Ej: Mercurial Vapor 15" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Marca:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMarca" promptText="Ej: Nike / Adidas" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Precio Unitario ($):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecio" promptText="Ej: 89990" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCantidad" text="1" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Separator GridPane.rowIndex="8" GridPane.columnSpan="2"/>
+
+        <Label text="Talla Zapatilla (34-47):" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTalla" promptText="Ej: 41.5" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Suela:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbSuela" maxWidth="Infinity" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+
+        <Label text="N° Balón (3-5):" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNumeroBalon" promptText="Ej: 5" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+        <Label text="Material Balón:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMaterial" promptText="Ej: Poliuretano termosellado" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <padding><Insets top="8"/></padding>
+        <Button text="Cancelar" onAction="#cerrarVentana"/>
+        <Button text="Guardar en Oracle" styleClass="btn-primary" onAction="#guardarVenta"/>
+    </HBox>
+</VBox>

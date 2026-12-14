@@ -12,8 +12,9 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
-        stage.setTitle("Futvision - Sistema de Gestión de Ventas Deportivas");
+        Scene scene = new Scene(fxmlLoader.load(), 1240, 720);
+        scene.getStylesheets().add(App.class.getResource("/futvision.css").toExternalForm());
+        stage.setTitle("Futvision - Gestión de Ventas Deportivas (Oracle Cloud)");
         stage.setScene(scene);
         stage.show();
     }
