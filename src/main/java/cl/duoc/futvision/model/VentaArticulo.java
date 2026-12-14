@@ -10,7 +10,7 @@ public abstract class VentaArticulo implements Boletable {
     private double precioUnitario;
     private int cantidad;
     private LocalDate fechaVenta;
-    private String estado; // ACTIVA o ANULADA
+    private String estado;
     private Cliente cliente;
 
     public VentaArticulo() {
