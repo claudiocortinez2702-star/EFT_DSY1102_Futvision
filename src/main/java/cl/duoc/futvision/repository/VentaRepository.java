@@ -49,6 +49,10 @@ public class VentaRepository {
         return ventaDAO.registrarVenta(venta);
     }
 
+    public List<VentaArticulo> buscarVentas(String texto) throws SQLException {
+        return buscarVentas(texto, "TODOS", "TODOS");
+    }
+
     public List<VentaArticulo> buscarVentas(String texto, String tipo, String estado) throws SQLException {
         return ventaDAO.listarVentas(texto, tipo, estado);
     }
